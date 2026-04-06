@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILON VARIETY STORE | Checkout System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --blue: #003366; 
+            --yellow: #ffcc00; 
+            --white: #ffffff; 
+            --pink: #e2136e;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+
+        header { 
+            background: var(--blue); 
+            color: white; 
+            padding: 30px; 
+            text-align: center; 
+            text-transform: uppercase; /* নাম বড় হাতের করার জন্য */
+            letter-spacing: 2px;
+        }
+
+        header h1 { margin: 0; font-weight: 700; font-size: 2.5rem; }
+        header p { font-size: 1rem; opacity: 0.9; text-transform: none; letter-spacing: 0; }
+        
+        .container { 
+            max-width: 1100px; 
+            margin: 40px auto; 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 25px; 
+            padding: 0 15px;
+        }
+        
+        /* প্রোডাক্ট কার্ড স্টাইল */
+        .card { 
+            background: white; 
+            border-radius: 15px; 
+            width: 200px; 
+            padding: 20px; 
+            text-align: center; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 150px; object-fit: contain; border-radius: 10px; }
+        .card h3 { font-size: 1.1rem; margin: 15px 0 5px; color: #333; height: 45px; overflow: hidden; }
+        .card p { color: var(--pink); font-weight: 600; font-size: 1.2rem; }
+        
+        .qty-input { margin: 15px 0; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; }
+        .qty-input input { width: 45px; text-align: center; padding: 5px; border: 1px solid #ddd; border-radius: 5px; }
+        
+        .btn { 
+            background: var(--yellow); 
+            border: none; 
+            padding: 12px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            width: 100%; 
+            transition: 0.3s;
+        }
+        .btn:hover { background: #e6b800; }
+        
+        /* পেমেন্ট উইন্ডো */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.85); 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000; 
+            backdrop-filter: blur(5px);
+        }
+        .modal-content { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 20px; 
+            width: 90%; 
+            max-width: 420px; 
+            text-align: center; 
+        }
+        .bkash-header { 
+            background: var(--pink); 
+            color: white; 
+            padding: 15px; 
+            border-radius: 10px; 
+            margin-bottom: 20px; 
+            font-weight: bold;
+        }
+        .modal input, .modal textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 8px 0; 
+            border: 1px solid #eee; 
+            border-radius: 8px; 
+            box-sizing: border-box;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MILON VARIETY STORE</h1>
+    <p>সেরা পণ্য, সঠিক মূল্য</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <img src="Mln1.jpg" alt="Sunflower Oil">
+        <h3>Freedom Refined Sunflower Oil</h3>
+        <p>৳ 200</p>
+        <div class="qty-input">
+            <label>পরিমাণ:</label>
+            <input type="number" id="qty1" value="1" min="1">
+        </div>
+        <button class="btn" onclick="openPayment('Freedom Refined Sunflower Oil', 200, 'qty1')">ক্রয় করুন</button>
+    </div>
+
+    <div class="card">
+        <img src="mln2.jpg" alt="7up">
+        <h3>7up</h3>
+        <p>৳ 40</p>
+        <div class="qty-input">
+            <label>পরিমাণ:</label>
+            <input type="number" id="qty2" value="1" min="1">
+        </div>
+        <button class="btn" onclick="openPayment('7up', 40, 'qty2')">ক্রয় করুন</button>
+    </div>
+
+    <div class="card">
+        <img src="mln3.jpg" alt="Apple Juice">
+        <h3>Apple Juice</h3>
+        <p>৳ 50</p>
+        <div class="qty-input">
+            <label>পরিমাণ:</label>
+            <input type="number" id="qty3" value="1" min="1">
+        </div>
+        <button class="btn" onclick="openPayment('Apple Juice', 50, 'qty3')">ক্রয় করুন</button>
+    </div>
+
+    <div class="card">
+        <img src="mln4.jpg" alt="PURE CHOCOLOTE">
+        <h3>PURE CHOCOLOTE</h3>
+        <p>৳ 20</p>
+        <div class="qty-input">
+            <label>পরিমাণ:</label>
+            <input type="number" id="qty4" value="1" min="1">
+        </div>
+        <button class="btn" onclick="openPayment('PURE CHOCOLOTE', 20, 'qty4')">ক্রয় করুন</button>
+    </div>
+
+    <div class="card">
+        <img src="mln5.jpg" alt="Biscuits">
+        <h3>Biscuits</h3>
+        <p>৳ 30</p>
+        <div class="qty-input">
+            <label>পরিমাণ:</label>
+            <input type="number" id="qty5" value="1" min="1">
+        </div>
+        <button class="btn" onclick="openPayment('Biscuits', 30, 'qty5')">ক্রয় করুন</button>
+    </div>
+</div>
+
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <div class="bkash-header">bKash Payment System</div>
+        <form id="orderForm" action="https://formspree.io/f/mbdppqdb" method="POST">
+            <h4 id="displayProduct" style="margin-bottom: 5px; color: #333;"></h4>
+            <input type="hidden" name="Product_Name" id="hiddenProductName">
+            
+            <p style="font-size: 1.2rem;">মোট টাকা: <span style="color:var(--pink); font-weight:bold;">৳ <span id="displayTotal"></span></span></p>
+            <input type="hidden" name="Total_Price" id="hiddenTotal">
+            
+            <hr style="border: 0.5px solid #eee; margin: 15px 0;">
+            <p style="font-size: 13px; color: #666;">আমাদের বিকাশ নাম্বার: <strong>017XXXXXXXX</strong> (Send Money)</p>
+            
+            <input type="text" name="Customer_Phone" placeholder="আপনার মোবাইল নাম্বার" required>
+            <input type="text" name="bKash_Number" placeholder="বিকাশ নাম্বার (যেটি থেকে টাকা পাঠিয়েছেন)" required>
+            <input type="text" name="Transaction_ID" placeholder="ট্রানজ্যাকশন আইডি (TrxID)" required>
+            <textarea name="Address" placeholder="আপনার পূর্ণ ঠিকানা লিখুন" rows="2" required></textarea>
+            
+            <button type="submit" class="btn" style="background: var(--pink); color: white; margin-top: 10px;">অর্ডার নিশ্চিত করুন</button>
+        </form>
+        <button onclick="closeModal()" style="margin-top:15px; border:none; background:none; color:#999; cursor:pointer; font-size: 13px;">ফিরে যান</button>
+    </div>
+</div>
+
+<script>
+    function openPayment(name, price, qtyId) {
+        let quantity = document.getElementById(qtyId).value;
+        let total = price * quantity;
+        
+        document.getElementById('displayProduct').innerText = name + " - " + quantity + " টি";
+        document.getElementById('hiddenProductName').value = name + " (" + quantity + " টি)";
+        
+        document.getElementById('displayTotal').innerText = total;
+        document.getElementById('hiddenTotal').value = total;
+        
+        document.getElementById('paymentModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('paymentModal').style.display = 'none';
+    }
+    
+    // উইন্ডোর বাইরে ক্লিক করলে মোডাল বন্ধ হবে
+    window.onclick = function(event) {
+        let modal = document.getElementById('paymentModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
